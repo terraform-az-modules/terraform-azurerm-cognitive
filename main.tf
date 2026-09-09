@@ -93,7 +93,7 @@ resource "azurerm_cognitive_account" "main" {
 ## Key Vault Key
 ##-----------------------------------------------------------------------------
 resource "azurerm_key_vault_key" "main" {
-  depends_on      = [azurerm_role_assignment.identity_assigned]
+  depends_on      = [azurerm_role_assignment.identity_assigned, azurerm_role_assignment.key_vault_crypto_user]
   count           = var.enabled && var.enable_customer_managed_key ? 1 : 0
   name            = var.resource_position_prefix ? format("cmk-key-foundry-%s", local.name) : format("%s-cmk-key-foundry", local.name)
   key_vault_id    = var.key_vault_id

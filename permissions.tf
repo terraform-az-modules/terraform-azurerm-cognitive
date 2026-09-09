@@ -19,3 +19,14 @@ resource "azurerm_role_assignment" "identity_assigned" {
   scope                = var.key_vault_id
   role_definition_name = "Key Vault Crypto Service Encryption User"
 }
+
+##-----------------------------------------------------------------------------
+## Role Assignment for User Assigned Identity as Key Vault Crypto User
+##-----------------------------------------------------------------------------
+resource "azurerm_role_assignment" "key_vault_crypto_user" {
+  depends_on           = [azurerm_user_assigned_identity.main]
+  count                = var.enabled && var.enable_customer_managed_key ? 1 : 0
+  principal_id         = azurerm_user_assigned_identity.main[0].principal_id
+  scope                = var.key_vault_id
+  role_definition_name = "Key Vault Crypto User"
+}
